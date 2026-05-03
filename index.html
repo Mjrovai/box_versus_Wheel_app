@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,
+        maximum-scale=1.0, user-scalable=no" />
+  <title>Box vs Wheel Detector</title>
+
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="BoxWheel" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <header>
+      <h1>Box vs Wheel Detector</h1>
+      <p class="subtitle">YOLOv8n · Real-Time</p>
+    </header>
+
+    <main>
+
+      <!-- Camera / image viewport -->
+      <div id="viewport">
+        <video id="video" autoplay muted playsinline hidden></video>
+        <img id="static-img" alt="uploaded" hidden />
+        <canvas id="overlay"></canvas>
+
+        <!-- Idle placeholder -->
+        <div id="placeholder">
+          <span class="ph-icon">📷</span>
+          <span>Press Start to detect</span>
+        </div>
+
+        <!-- FPS counter (visible only while camera runs) -->
+        <div id="fps-badge" hidden>— FPS</div>
+
+        <!-- Loading overlay (inside viewport) -->
+        <div id="loader">
+          <div class="spinner"></div>
+          <p id="loader-msg">Loading model…</p>
+        </div>
+
+        <!-- Error overlay (inside viewport) -->
+        <div id="error-screen" hidden>
+          <p id="error-msg"></p>
+          <button onclick="location.reload()">Retry</button>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div id="controls">
+
+        <div id="btn-row">
+          <button id="btn-camera" disabled>Loading…</button>
+          <label id="btn-upload" class="disabled">
+            📁 Upload
+            <input type="file" id="file-input" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div id="conf-row">
+          <span class="conf-label">Confidence threshold</span>
+          <select id="conf-select">
+            <option value="0.05">5%</option>
+            <option value="0.10">10%</option>
+            <option value="0.15">15%</option>
+            <option value="0.20">20%</option>
+            <option value="0.25">25%</option>
+            <option value="0.30">30%</option>
+            <option value="0.35" selected>35%</option>
+            <option value="0.40">40%</option>
+            <option value="0.45">45%</option>
+            <option value="0.50">50%</option>
+            <option value="0.55">55%</option>
+            <option value="0.60">60%</option>
+            <option value="0.65">65%</option>
+            <option value="0.70">70%</option>
+            <option value="0.75">75%</option>
+            <option value="0.80">80%</option>
+            <option value="0.85">85%</option>
+            <option value="0.90">90%</option>
+            <option value="0.95">95%</option>
+            <option value="1.00">100%</option>
+          </select>
+        </div>
+
+        <div id="conf-row">
+          <span class="conf-label">NMS IoU threshold</span>
+          <select id="iou-select">
+            <option value="0.05">5%</option>
+            <option value="0.10">10%</option>
+            <option value="0.15">15%</option>
+            <option value="0.20">20%</option>
+            <option value="0.25">25%</option>
+            <option value="0.30">30%</option>
+            <option value="0.35">35%</option>
+            <option value="0.40">40%</option>
+            <option value="0.45" selected>45%</option>
+            <option value="0.50">50%</option>
+            <option value="0.55">55%</option>
+            <option value="0.60">60%</option>
+            <option value="0.65">65%</option>
+            <option value="0.70">70%</option>
+            <option value="0.75">75%</option>
+            <option value="0.80">80%</option>
+            <option value="0.85">85%</option>
+            <option value="0.90">90%</option>
+            <option value="0.95">95%</option>
+          </select>
+        </div>
+
+      </div>
+    </main>
+
+    <footer>Marcelo Rovai — 2026</footer>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

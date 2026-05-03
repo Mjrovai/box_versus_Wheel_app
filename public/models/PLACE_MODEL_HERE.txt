@@ -1,0 +1,17 @@
+Drop your exported ONNX model here and name it:
+
+    best.onnx
+
+The file will be served at /models/best.onnx and loaded by the app at runtime.
+
+To verify the output shape before deploying, run:
+
+    python3 -c "
+    import onnx
+    m = onnx.load('best.onnx')
+    for o in m.graph.output:
+        print(o.name, [d.dim_value for d in o.type.tensor_type.shape.dim])
+    "
+
+Expected shape for YOLOv8n @ 192x192, 2 classes:
+    output0  [1, 6, 756]
